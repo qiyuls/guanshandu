@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jade Peace Disc Wrist Bracelet — 见山居</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%237A8F6B' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23B08D57' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{
+  --bg:#F0EDE8;
+  --bg-deep:#E8E3DA;
+  --ink:#3A3A34;
+  --muted:#8B887E;
+  --accent:#7A8F6B;
+  --accent-deep:#5E7351;
+  --gold:#B08D57;
+  --dark:#2C3A32;
+  --line:#DDD8CD;
+  --card-bg:#F6F3EE;
+  --thumb:40px;
+  --gap:4px;
+  --unit:calc(var(--thumb) + var(--gap));
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Cormorant Garamond", serif;
+  background-color:var(--bg);
+  background-image:url('assets/背景底纹.jpg');
+  background-size:cover;
+  background-attachment:fixed;
+  color:var(--ink);
+  line-height:1.6;
+  min-width:320px;
+}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;}
+.serif{font-family:"Cormorant Garamond", serif}
+
+/* ===== 首屏 ===== */
+.hero{padding:34px 0 10px}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:26px}
+
+/* 产品图区 */
+.gallery{display:grid;grid-template-columns:calc(var(--thumb) + 6px) 1fr;gap:12px;align-items:start}
+.thumb-col{display:flex;flex-direction:column;align-items:center;gap:3px}
+.thumb-arrow{
+  width:14px;height:14px;display:flex;align-items:center;justify-content:center;
+  transition:transform .2s,opacity .2s;position:relative;
+}
+.thumb-arrow::after{content:"";position:absolute;inset:-15px}
+.thumb-arrow img{width:8px;height:auto;opacity:.75}
+.thumb-arrow:hover{transform:scale(1.25)}
+.thumb-arrow:hover img{opacity:1}
+.thumb-arrow:active{transform:scale(.9)}
+.thumb-arrow.disabled{opacity:.3;pointer-events:none}
+.thumb-viewport{
+  position:relative;width:var(--thumb);height:calc(var(--unit)*7.5);
+  overflow:hidden;
+}
+.thumb-list{display:flex;flex-direction:column;will-change:transform;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.thumb-item{
+  width:var(--thumb);height:var(--thumb);margin-bottom:var(--gap);flex:0 0 auto;
+  border-radius:3px;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;position:relative;
+}
+.thumb-item:last-child{margin-bottom:0}
+.thumb-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.thumb-item:hover img{transform:scale(1.06)}
+.thumb-item.active{box-shadow:0 0 0 2px rgba(176,141,87,.6),0 4px 12px rgba(176,141,87,.35)}
+.thumb-fade{
+  position:absolute;left:0;right:0;bottom:0;height:calc(var(--thumb)*.55);
+  background:linear-gradient(to bottom, rgba(240,237,232,0) 0%, rgba(240,237,232,.92) 78%, var(--bg) 100%);
+  pointer-events:none;
+}
+.main-stage{
+  position:relative;
+  border-radius:14px;overflow:hidden;aspect-ratio:1/1;min-height:320px;
+  display:flex;align-items:center;justify-content:center;
+}
+.main-slide{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  opacity:0;transition:opacity .35s ease;
+}
+.main-slide.show{opacity:1}
+.fav{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;margin-left:12px;vertical-align:middle;
+  transition:transform .2s;z-index:2;
+}
+.fav:hover{transform:scale(1.12)}
+.fav:active{transform:scale(.92)}
+.fav img{width:20px;height:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.fav .fav-on{display:none}
+.fav.on .fav-on{display:block}
+.fav.on .fav-off{display:none}
+.gallery-icons{
+  grid-column:1 / -1;display:flex;justify-content:center;gap:36px;padding:16px 0 6px;
+}
+.gallery-icons .gi{display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .2s}
+.gallery-icons .gi:hover{transform:translateY(-4px)}
+.gallery-icons .gi img{width:44px;height:auto}
+.gallery-icons .gi span{font-size:12px;color:var(--muted);letter-spacing:.4px}
+
+/* 信息区 */
+.info{padding:6px 2px}
+.info h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;line-height:1.2;color:var(--dark)}
+.sku{font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:.6px}
+.price-row{display:flex;align-items:baseline;gap:14px;margin-top:14px}
+.price{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;color:var(--dark)}
+.price .was{font-size:17px;color:var(--muted);text-decoration:line-through;font-weight:500}
+.rating{display:flex;align-items:center;gap:10px;margin-top:8px}
+.rating .stars{display:flex;gap:2px}
+.rating .stars img{width:22px;height:auto}
+.rating .rcount{font-size:13px;color:var(--muted)}
+.sale{margin-top:16px;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.sale:hover{transform:scale(1.015);box-shadow:0 8px 22px rgba(0,0,0,.10)}
+.sale img{width:100%;height:auto}
+.color-row{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:16px;font-weight: 700;font-family: "Cormorant Garamond", serif;}
+.color-row .swatch{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B7C4A8,#7A8F6B);border:1px solid rgba(0,0,0,.15);cursor:pointer;transition:transform .2s}
+.color-row .swatch:hover{transform:scale(1.2)}
+.qty-row{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:16px;font-size:16px;font-weight: 700;font-family: "Cormorant Garamond", serif;}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card-bg)}
+.qty button{width:44px;height:44px;font-size:19px;color:var(--dark);transition:background .2s;background:none}
+.qty button:hover{background:#fff}
+.qty button:active{background:var(--line)}
+.qty .qnum{width:44px;text-align:center;font-size:16px;font-weight:500}
+.add-cart{
+  width:100%;max-width:560px;height:62px;margin-top:20px;
+  background:url('assets/大按钮框.png') no-repeat center/100% 100%;
+  font-family:"Cormorant Garamond", serif;font-size:17px;font-weight:600;letter-spacing:3px;color:#23231F;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:transform .15s,filter .2s;
+}
+.add-cart:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.add-cart:active{transform:scale(.98)}
+.add-cart svg{width:20px;height:20px}
+.paypal-btn{width:100%;max-width:560px;margin-top:12px;border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.paypal-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.paypal-btn img{width:100%;height:auto}
+.more-pay{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:560px;font-size:20px;color:#000;cursor:pointer;transition:color .2s}
+.more-pay:hover{color:var(--gold)}
+
+/* ===== 段2 服务 ===== */
+.service{padding:46px 0 10px;  margin-top:30px}
+.svc-top{display:grid;grid-template-columns:1fr;gap:28px;align-items:start;justify-items:stretch}
+.checkout-sec{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.checkout-title{font-size:15px;font-weight:600;color:var(--dark);display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.checkout-title svg{width:17px;height:17px;color:var(--accent-deep)}
+.pay-icons{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pay-icons img{height:30px;width:auto;object-fit:contain;cursor:pointer;transition:transform .2s,filter .2s}
+.pay-icons img:hover{transform:scale(1.15);filter:brightness(1.06)}
+.pay-icons img.paypal-lg{height:34px}
+
+/* 物流 + 描述 */
+.service-main{margin-top:36px;display:grid;grid-template-columns:1fr;gap:30px;justify-items:stretch}
+.ship{width:100%;background:rgba(255,255,255,.45);border:1px solid var(--line);border-radius:14px;padding:22px 18px}
+.ship h4{font-size:15px;font-weight:600;color:var(--dark);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.ship-steps{display:flex;align-items:flex-start;position:relative}
+.ship-steps::before{content:"";position:absolute;top:22px;left:16%;right:16%;height:2px;background:var(--line)}
+.ship-step{flex:1;text-align:center;position:relative;z-index:1}
+.ship-step .ic{width:44px;height:44px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.ship-step .ic img{width:26px;height:auto}
+.ship-step:hover .ic{transform:scale(1.15)}
+.ship-step b{display:block;font-size:13px;font-weight:600;color:var(--dark)}
+.ship-step span{font-size:12px;color:var(--muted)}
+
+/* 描述 + 手风琴 */
+.desc-block{width:100%}
+.desc-block h3{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--dark);margin-bottom:10px}
+.desc-block .desc-text{font-size:14px;color:#6B675E;line-height:1.75}
+.acc-item{border-top:1px solid var(--line);margin-top:4px}
+.acc-item:last-child{border-bottom:1px solid var(--line)}
+.acc-head{
+  width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 4px;
+  font-size:15px;font-weight:500;color:var(--dark);transition:color .2s;
+}
+.acc-head:hover{color:var(--accent-deep)}
+.acc-head svg{width:18px;height:18px;flex:0 0 auto;transition:transform .3s;color:var(--muted)}
+.acc-item.open .acc-head svg{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.acc-inner{padding:2px 4px 16px;font-size:14px;color:#6B675E;line-height:1.7}
+
+/* ===== 段3 品牌故事 ===== */
+.story{text-align:center;padding:160px 0 40px;position:relative}
+.story .kicker{font-size:12px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.story h2{font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:600;color:var(--dark);line-height:1.2}
+.story .story-text{max-width:720px;margin:60px auto 0;font-size:15px;color:#6B675E;line-height:1.8}
+.story .story-img{margin:44px auto 0;max-width:520px;border-radius:16px;overflow:hidden;transition:transform .4s}
+.story .story-img:hover{transform:scale(1.02)}
+.story .story-img img{width:100%;height:auto}
+
+/* ===== 段4 工艺特点 ===== */
+.features{padding:40px 0 10px;}
+.feat-icons{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;text-align:center;max-width:900px;margin:0 auto}
+.feat-item{display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .25s}
+.feat-item:hover{transform:translateY(-5px)}
+.feat-item img{width:120px;height:auto;transition:transform .3s}
+.feat-item:hover img{transform:scale(1.06)}
+.feat-item b{font-size:15px;font-weight:600;color:var(--dark);font-family:"Cormorant Garamond",serif;font-size:19px}
+.feat-tagline{text-align:center;max-width:820px;margin:120px auto 0;font-family:"Cormorant Garamond",serif;font-size:36px;line-height:1.5;color:var(--dark);font-weight: 600;}
+.feat-tagline em{font-style:italic;color:var(--accent-deep)}
+.detail-banner{margin-top:60px;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(90,80,60,.16);position:relative;cursor:pointer;transition:transform .35s}
+.detail-banner:hover{transform:scale(1.008)}
+.detail-banner img{width:100%;height:auto}
+
+/* ===== 段5 评价 ===== */
+.reviews{padding:56px 0 10px;margin-top:40px}
+.rev-banner{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden;height:280px;box-shadow:0 16px 40px rgba(90,80,60,.15)}
+.rev-banner .rb{position:relative;overflow:hidden}
+.rev-banner .rb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.rev-banner .rb:hover img{transform:scale(1.05)}
+.rev-banner .rb:first-child img{object-position:center 38%}
+.rev-banner .rb:last-child img{object-position:center 18%}
+.rev-banner .mindful{
+  position:absolute;top:16px;right:18px;z-index:2;font-family:"Cormorant Garamond",serif;
+  font-size:20px;font-style:italic;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35);
+  background:rgba(60,55,45,.28);padding:4px 14px;border-radius:20px;letter-spacing:.5px;
+}
+.rev-title{text-align:center;font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;color:var(--dark);margin:46px 0 26px}
+.rev-main{display:grid;grid-template-columns:1fr;gap:26px;max-width:900px;margin:0 auto;align-items:start}
+.rev-score{text-align:center}
+.rev-score .big{font-family:"Cormorant Garamond",serif;font-size:46px;font-weight:700;color:var(--dark);line-height:1}
+.rev-score .of{font-size:14px;color:var(--muted);margin-top:4px}
+.rev-score .stars{display:flex;justify-content:center;gap:3px;margin:12px 0 6px}
+.rev-score .stars img{width:26px;height:auto}
+.rev-score .based{font-size:13px;color:var(--muted)}
+.rev-bars{display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.rev-bar{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.rev-bar .lbl{width:26px;text-align:right}
+.rev-bar .track{flex:1;height:9px;background:#E4DFD5;border-radius:6px;overflow:hidden;position:relative}
+.rev-bar .fill{height:100%;background:linear-gradient(90deg,#C9A227,#E6C766);border-radius:6px;width:0;transition:width 1s ease}
+.rev-bar .cnt{width:24px;text-align:left;font-weight:600;color:var(--dark)}
+.write-btn{
+  display:inline-flex;align-items:center;gap:8px;background:var(--dark);color:#fff;
+  padding:13px 26px;border-radius:30px;font-size:14px;letter-spacing:1px;font-weight:500;
+  transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 6px 18px rgba(44,58,50,.28);
+}
+.write-btn:hover{transform:translateY(-2px);background:#3E5144;box-shadow:0 10px 24px rgba(44,58,50,.34)}
+.write-btn:active{transform:scale(.96)}
+.write-btn svg{width:17px;height:17px}
+.divider{width:100%;max-width:1440px;height:1px;background:var(--line);margin:44px auto 0}
+.photos-sec{margin-top:36px}
+.photos-sec .ph-title{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:var(--dark);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.photos-sec .ph-title svg{width:20px;height:20px;color:var(--accent-deep)}
+.photos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px;margin:0 auto}
+.photos-grid figure{margin:0;cursor:pointer;border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s;position:relative}
+.photos-grid figure:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 24px rgba(90,80,60,.18)}
+.photos-grid figure img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .4s}
+.photos-grid figure:hover img{transform:scale(1.08)}
+.photos-grid figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(30,30,25,.55),transparent);color:#fff;font-size:11px;padding:18px 8px 6px;opacity:0;transition:opacity .25s}
+.photos-grid figure:hover figcaption{opacity:1}
+
+/* ===== 段6 推荐 ===== */
+.related{padding:56px 0 70px;margin-top:40px}
+.related h2{text-align:center;font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:600;color:var(--dark);margin-bottom:8px}
+.related .sub{text-align:center;font-size:14px;color:var(--muted);margin-bottom:34px}
+.rel-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.rel-card{
+  border-radius:16px;overflow:hidden;
+  cursor:pointer;transition:transform .3s,box-shadow .3s;position:relative;
+}
+.rel-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(90,80,60,.16)}
+.rel-card:active{transform:scale(.98)}
+.rel-card .pic{position:relative;overflow:hidden;aspect-ratio:1/1}
+.rel-card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.rel-card:hover .pic img{transform:scale(1.06)}
+.rel-card .quick{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%) translateY(20px);
+  background:rgba(44,58,50,.88);color:#fff;font-size:12px;padding:7px 18px;border-radius:20px;
+  opacity:0;transition:opacity .3s,transform .3s;letter-spacing:1px;white-space:nowrap;
+}
+.rel-card:hover .quick{opacity:1;transform:translateX(-50%) translateY(0)}
+.rel-card .meta{padding:16px 18px 18px;text-align:center}
+.rel-card h3{font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;color:var(--dark)}
+.rel-card p{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.55;min-height:38px}
+.rel-card .rp{font-size:14px;color:var(--accent-deep);font-weight:600;margin-top:8px;letter-spacing:.4px}
+
+/* 灯箱 */
+.lightbox{position:fixed;inset:0;background:rgba(20,20,16,.86);z-index:90;display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex;animation:fadeIn .25s}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.5);object-fit:contain}
+.lightbox .lb-close{position:absolute;top:18px;right:22px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.lightbox .lb-close:hover{background:rgba(255,255,255,.3);transform:rotate(90deg)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(90px);
+  background:var(--dark);color:#fff;padding:13px 24px;border-radius:30px;font-size:14px;
+  box-shadow:0 12px 34px rgba(0,0,0,.28);z-index:100;opacity:0;pointer-events:none;
+  transition:transform .4s cubic-bezier(.22,.61,.36,1),opacity .3s;white-space:nowrap;
+  display:flex;align-items:center;gap:9px;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast svg{width:17px;height:17px;color:#C9D6BD}
+
+/* 返回顶部 */
+.to-top{position:fixed;right:22px;bottom:30px;width:48px;height:48px;border-radius:50%;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:60}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-4px)}
+.to-top svg{width:20px;height:20px}
+
+/* 返回首页 */
+.home-link{
+  position:fixed;top:16px;left:20px;z-index:70;
+  font-size:14px;font-weight:600;letter-spacing:1px;
+  color:var(--dark);background:rgba(255,255,255,.82);border:1px solid var(--line);
+  border-radius:20px;padding:7px 16px;text-decoration:none;
+  transition:background .2s,color .2s,transform .2s;
+}
+.home-link:hover{background:var(--dark);color:#fff;transform:translateY(-2px)}
+.home-link svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
+
+/* ===== 桌面端 ===== */
+@media (min-width:768px){
+  .hero-inner{grid-template-columns:47fr 53fr;gap:44px;align-items:start}
+  .gallery-icons .gi img{width:52px}
+  .info{padding:10px 6px 0 8px}
+  .info h1{font-size:36px}
+  .svc-top{grid-template-columns:1fr;gap:28px}
+  .service-main{grid-template-columns:1fr;gap:36px;align-items:start;justify-items:stretch}
+  .feat-icons{grid-template-columns:repeat(4,1fr);gap:34px}
+  .feat-item img{width:150px}
+  .rev-main{grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+  .rev-score{text-align:left}
+  .rev-score .stars{justify-content:flex-start}
+  .rev-bars{min-width:300px}
+  .photos-grid{grid-template-columns:repeat(4,1fr)}
+  .rel-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+  .rev-banner{height:320px}
+}
+@media (min-width:1024px){
+  :root{--thumb:40px;--gap:4px}
+  .thumb-arrow{width:14px;height:14px}
+  .thumb-arrow::after{inset:-15px}
+  .rel-grid{grid-template-columns:repeat(4,1fr);gap:22px}
+}
+@media (max-width:639px){
+  :root{--thumb:40px;--gap:3px}
+  .thumb-arrow{width:14px;height:14px}
+  .thumb-arrow::after{inset:-15px}
+  .gallery-icons{gap:22px}
+  .photos-grid{gap:8px}
+  .ship-steps::before{left:10%;right:10%}
+}
+</style>
+</head>
+<body>
+<div style="background:#2b2723;color:#f0ede8;font:12px/1.4 sans-serif;text-align:center;padding:6px 12px;letter-spacing:.04em">Demo 演示网站，非真实店铺</div>
+
+<a class="home-link" href="index.html" aria-label="返回首页">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>Home
+</a>
+
+<!-- ===== 首屏：产品图区 + 信息区 ===== -->
+<section class="hero">
+  <div class="wrap hero-inner">
+
+    <!-- 左：产品图区 -->
+    <div class="gallery">
+      <div class="thumb-col">
+        <button class="thumb-arrow" id="thumbUp" aria-label="上滚动缩略图">
+          <img src="assets/滑动箭头上.png" alt="">
+        </button>
+        <div class="thumb-viewport">
+          <div class="thumb-list" id="thumbList">
+            <button class="thumb-item active" data-i="1"><img src="assets/产品缩略图1.png" alt="产品图 1"></button>
+            <button class="thumb-item" data-i="2"><img src="assets/产品缩略图2.png" alt="产品图 2"></button>
+            <button class="thumb-item" data-i="3"><img src="assets/产品缩略图3.png" alt="产品图 3"></button>
+            <button class="thumb-item" data-i="4"><img src="assets/产品缩略图4.png" alt="产品图 4"></button>
+            <button class="thumb-item" data-i="5"><img src="assets/产品缩略图5.png" alt="产品图 5"></button>
+            <button class="thumb-item" data-i="6"><img src="assets/产品缩略图6.png" alt="产品图 6"></button>
+            <button class="thumb-item" data-i="7"><img src="assets/产品缩略图7.png" alt="产品图 7"></button>
+            <button class="thumb-item" data-i="8"><img src="assets/产品缩略图8.png" alt="产品图 8"></button>
+          </div>
+          <div class="thumb-fade"></div>
+        </div>
+        <button class="thumb-arrow" id="thumbDown" aria-label="下滚动缩略图">
+          <img src="assets/滑动箭头下.png" alt="">
+        </button>
+      </div>
+
+      <div class="main-stage" id="mainStage">
+        <img class="main-slide show" src="assets/产品图1.png" alt="Jade Peace Disc Wrist Bracelet">
+        <img class="main-slide" src="assets/产品图2.png" alt="Bracelet held by hand">
+        <img class="main-slide" src="assets/产品图3.png" alt="Worn on cheongsam">
+        <img class="main-slide" src="assets/产品图4.png" alt="On leather handbag">
+        <img class="main-slide" src="assets/产品图5.png" alt="Hanging at sleeve">
+        <img class="main-slide" src="assets/产品图6.png" alt="Waist accessory">
+        <img class="main-slide" src="assets/产品图7.png" alt="On canvas tote">
+        <img class="main-slide" src="assets/产品图8.png" alt="On stand collar top">
+      </div>
+
+      <div class="gallery-icons">
+        <div class="gi"><img src="assets/ICON1.png" alt=""><span>Delivery Guarantee</span></div>
+        <div class="gi"><img src="assets/ICON2.png" alt=""><span>30-Day Return</span></div>
+        <div class="gi"><img src="assets/ICON3.png" alt=""><span>24/7 Customer Service</span></div>
+        <div class="gi"><img src="assets/ICON4.png" alt=""><span>Secure Payment</span></div>
+      </div>
+    </div>
+
+    <!-- 右：信息区 -->
+    <div class="info">
+      <h1>Jade Peace Disc Wrist Bracelet
+        <button class="fav" id="favBtn" aria-label="收藏">
+          <img class="fav-off" src="assets/收藏按钮.png" alt="收藏">
+          <img class="fav-on" src="assets/收藏点亮.png" alt="已收藏">
+        </button>
+      </h1>
+      <div class="sku">SKU: P190042</div>
+
+      <div class="price-row">
+        <span class="price">$299.00 USD</span>
+      </div>
+
+      <div class="rating">
+        <span class="stars" id="heroStars">
+          <img src="assets/评分1.png" alt=""><img src="assets/评分1.png" alt=""><img src="assets/评分1.png" alt=""><img src="assets/评分1.png" alt=""><img src="assets/评分0.png" alt="">
+        </span>
+        <span class="rcount">16 reviews</span>
+      </div>
+
+      <div class="sale" id="saleBanner" title="限时 25% 折扣">
+        <img src="assets/折扣banner.jpg" alt="Limited Time 25% OFF">
+      </div>
+
+      <div class="color-row">
+        <span>Color:</span>
+        <span class="swatch" id="swatch" title="Jade Green"></span>
+        <span>Jade Green</span>
+      </div>
+
+      <div class="qty-row">
+        <span>Quantity:</span>
+        <div class="qty">
+          <button id="qtyMinus" aria-label="减少数量">−</button>
+          <span class="qnum" id="qtyNum">1</span>
+          <button id="qtyPlus" aria-label="增加数量">+</button>
+        </div>
+      </div>
+
+      <button class="add-cart" id="addCart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        ADD TO CART
+      </button>
+
+      <button class="paypal-btn" id="paypalBtn" aria-label="Pay with PayPal">
+        <img src="assets/paypal.png" alt="Pay with PayPal">
+      </button>
+
+      <span class="more-pay" id="morePay">More payment options</span>
+      <!-- ===== 段2：服务保障 + 物流 + 描述 ===== -->
+<section class="service">
+  <div class="wrap">
+    <div class="svc-top">
+      <div class="checkout-sec">
+        <div class="checkout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/></svg>
+          Safe &amp; secure checkout
+        </div>
+        <div class="pay-icons">
+          <img src="assets/银行卡1.png" alt="Visa" title="Visa">
+          <img src="assets/银行卡2.png" alt="Mastercard" title="Mastercard">
+          <img src="assets/银行卡3.png" alt="UnionPay" title="UnionPay">
+          <img src="assets/银行卡5.png" alt="Amex" title="Amex">
+          <img src="assets/银行卡6.png" alt="Klarna" title="Klarna">
+          <img src="assets/银行卡7.png" alt="Apple Pay" title="Apple Pay">
+          <img src="assets/银行卡8.png" alt="Google Pay" title="Google Pay">
+          <img src="assets/未标题-4.png" alt="Pay" title="Pay">
+        </div>
+      </div>
+    </div>
+
+    <div class="service-main">
+      <div class="ship">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:18px;height:18px;color:var(--accent-deep)"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
+          Order Tracking
+        </h4>
+        <div class="ship-steps">
+          <div class="ship-step">
+            <div class="ic"><img src="assets/流程1.png" alt=""></div>
+            <b>Aug 03</b><span>Purchased</span>
+          </div>
+          <div class="ship-step">
+            <div class="ic"><img src="assets/流程2.png" alt=""></div>
+            <b>Aug 04 - 06</b><span>Processing</span>
+          </div>
+          <div class="ship-step">
+            <div class="ic"><img src="assets/流程3.png" alt=""></div>
+            <b>Aug 13 - 18</b><span>Delivered</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="desc-block">
+        <h3>Description</h3>
+        <p class="desc-text">Handcrafted from natural Hetian jade, lustrous freshwater pearls and clear rock crystal, this Ping'an Kou charm is a symbol of peace and protection. Every piece is meticulously hand-knotted, pairing timeless Chinese artistry with a contemporary silhouette — a quiet luxury that moves effortlessly from handbag, to car rearview mirror, to phone.</p>
+
+        <div class="acc-item open">
+          <button class="acc-head">Details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="acc-body"><div class="acc-inner">Material: Natural Hetian jade, freshwater pearls, rock crystal, gold-plated accents. Hand-knotted silk cord with a tassel finish. Hypoallergenic and nickel-free.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head">Dimensions
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="acc-body"><div class="acc-inner">Peace disc: 25mm diameter. Total drop length: approx. 12 cm (4.7 in). Cord length adjustable, suitable for bags, mirrors and phones.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head">Xiangyunsha Silk
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="acc-body"><div class="acc-inner">The tassel and cord are crafted from Xiangyunsha — a traditional Chinese silk dyed with natural plant extracts, prized for its subtle sheen and heirloom durability.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head">Free Shipping &amp; Returns
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="acc-body"><div class="acc-inner">Complimentary worldwide shipping. Free 30-day returns — if you are not fully satisfied, send it back for a full refund.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head">Care &amp; Maintenance
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="acc-body"><div class="acc-inner">Wipe gently with a soft dry cloth. Keep away from water, perfume and harsh chemicals. Store in the provided pouch when not worn.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+	  
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- ===== 段3：品牌故事 ===== -->
+<section class="story">
+  <div class="wrap">
+    <h2>Hetian Jade Ping'an Kou Charm<br>
+Elegant Chinese Art-Inspired Design</h2>
+    <p class="story-text">This charm blends the timeless symbolism of the Ping'an Kou<br>
+
+— a circle of peace and protection —<br>
+
+with natural Hetian jade,lustrous freshwater pearls,and rock crystal.<br>
+
+
+Hand-knotted with meticulous care,it carries quiet elegance<br>
+
+whether hung from your handbag,car rearview mirror,or phone.</p>
+    <div class="story-img">
+      <img src="assets/详情页产品图.png" alt="Ping'an Kou charm">
+    </div>
+  </div>
+</section>
+
+<!-- ===== 段4：工艺特点 ===== -->
+<section class="features">
+  <div class="wrap">
+    <div class="feat-icons">
+      <div class="feat-item">
+        <img src="assets/特点ICON1.png" alt="">
+        <b>Natural <br>
+        Jade &amp; Pearls</b>
+      </div>
+      <div class="feat-item">
+        <img src="assets/特点ICON2.png" alt="">
+        <b>Unique<br>
+Design</b>
+      </div>
+      <div class="feat-item">
+        <img src="assets/特点ICON3.png" alt="">
+        <b>Handcrafted<br>
+Artistry</b>
+      </div>
+      <div class="feat-item">
+        <img src="assets/特点ICON4.png" alt="">
+        <b>Quality<br>
+Assurance</b>
+      </div>
+    </div>
+    <p class="feat-tagline">Carry the confidence of <em>centuries-old craftsmanship</em><br>
+in every delicate hand-knotted detail.</p>
+    <div class="detail-banner" id="detailBanner">
+      <img src="assets/细节图.jpg" alt="Craftsmanship details">
+    </div>
+  </div>
+</section>
+
+<!-- ===== 段5：评价 ===== -->
+<section class="reviews">
+  <div class="wrap">
+    <h2 class="rev-title">Customer Reviews</h2>
+    <div class="rev-main">
+      <div class="rev-score">
+        <div class="big serif">4.81</div>
+        <div class="of">out of 5</div>
+        <div class="stars" id="revStars">
+          <img src="assets/评分1.png" alt=""><img src="assets/评分1.png" alt=""><img src="assets/评分1.png" alt=""><img src="assets/评分1.png" alt=""><img src="assets/评分0.png" alt="">
+        </div>
+        <div class="based">Based on 27 reviews</div>
+      </div>
+      <div class="rev-bars">
+        <div class="rev-bar"><span class="lbl"><svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:#C9A227;vertical-align:-1px"><path d="M12 2l3 6.6 7.2 1-5.2 5.1 1.2 7.1L12 18.7 5.8 21.8 7 14.7 1.8 9.6 9 8.6z"/></svg>5</span><div class="track"><div class="fill" data-w="81"></div></div><span class="cnt">22</span></div>
+        <div class="rev-bar"><span class="lbl"><svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:#C9A227;vertical-align:-1px"><path d="M12 2l3 6.6 7.2 1-5.2 5.1 1.2 7.1L12 18.7 5.8 21.8 7 14.7 1.8 9.6 9 8.6z"/></svg>4</span><div class="track"><div class="fill" data-w="19"></div></div><span class="cnt">5</span></div>
+        <div class="rev-bar"><span class="lbl"><svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:#C9A227;vertical-align:-1px"><path d="M12 2l3 6.6 7.2 1-5.2 5.1 1.2 7.1L12 18.7 5.8 21.8 7 14.7 1.8 9.6 9 8.6z"/></svg>3</span><div class="track"><div class="fill" data-w="0"></div></div><span class="cnt">0</span></div>
+        <div class="rev-bar"><span class="lbl"><svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:#C9A227;vertical-align:-1px"><path d="M12 2l3 6.6 7.2 1-5.2 5.1 1.2 7.1L12 18.7 5.8 21.8 7 14.7 1.8 9.6 9 8.6z"/></svg>2</span><div class="track"><div class="fill" data-w="0"></div></div><span class="cnt">0</span></div>
+        <div class="rev-bar"><span class="lbl"><svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:#C9A227;vertical-align:-1px"><path d="M12 2l3 6.6 7.2 1-5.2 5.1 1.2 7.1L12 18.7 5.8 21.8 7 14.7 1.8 9.6 9 8.6z"/></svg>1</span><div class="track"><div class="fill" data-w="0"></div></div><span class="cnt">0</span></div>
+      </div>
+      <button class="write-btn" id="writeReview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
+        Write a review
+      </button>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="photos-sec">
+      <div class="ph-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 3 3 4-3 6 4"/></svg>
+        Customer photos &amp; videos
+      </div>
+      <div class="photos-grid">
+        <figure data-p="1"><img src="assets/买家秀1.jpg" alt="买家秀 1"><figcaption>Verified Buyer · Jade Green</figcaption></figure>
+        <figure data-p="2"><img src="assets/买家秀2.jpg" alt="买家秀 2"><figcaption>Verified Buyer · Tassel Detail</figcaption></figure>
+        <figure data-p="3"><img src="assets/买家秀3.jpg" alt="买家秀 3"><figcaption>Verified Buyer · On the Go</figcaption></figure>
+        <figure data-p="4"><img src="assets/买家秀4.jpg" alt="买家秀 4"><figcaption>Verified Buyer · Gift Wrapped</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 段6：推荐 ===== -->
+<section class="related">
+  <div class="wrap">
+    <h2>You May Also Like</h2>
+    <p class="sub">Handpicked pieces from the same artisan collection</p>
+    <div class="rel-grid">
+      <div class="rel-card" data-name="Ruyi Jade Tassel Charm">
+        <div class="pic"><img src="assets/更多产品1.png" alt="Ruyi Jade Tassel Charm"><span class="quick">View Product</span></div>
+        <div class="meta">
+          <h3>Ruyi Jade Tassel Charm</h3>
+          <p>Handmade ruyi jade pendant with dark green tassel, ideal bag &amp; clothing ornament.</p>
+          <div class="rp">FROM $299.00 USD</div>
+        </div>
+      </div>
+      <div class="rel-card" data-name="Floral Pearl Hairpin">
+        <div class="pic"><img src="assets/更多产品2.png" alt="Floral Pearl Hairpin"><span class="quick">View Product</span></div>
+        <div class="meta">
+          <h3>Floral Pearl Hairpin</h3>
+          <p>Vintage brass hair stick with pearls and cream tassel, elegant new Chinese hair accessory.</p>
+          <div class="rp">FROM $299.00 USD</div>
+        </div>
+      </div>
+      <div class="rel-card" data-name="Jade Peace Disc Wrist Bracelet">
+        <div class="pic"><img src="assets/更多产品3.png" alt="Jade Peace Disc Wrist Bracelet"><span class="quick">View Product</span></div>
+        <div class="meta">
+          <h3>Jade Peace Disc Wrist Bracelet</h3>
+          <p>Minimal jade bead bracelet with peace disc and muted green tassel.</p>
+          <div class="rp">FROM $299.00 USD</div>
+        </div>
+      </div>
+      <div class="rel-card" data-name="Lotus Hair Ornament">
+        <div class="pic"><img src="assets/更多产品4.png" alt="Lotus Hair Ornament"><span class="quick">View Product</span></div>
+        <div class="meta">
+          <h3>Lotus Hair Ornament</h3>
+          <p>Lotus hair decor with white beads &amp; light cyan tassel, perfect for Hanfu styling.</p>
+          <div class="rp">FROM $299.00 USD</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox">
+  <img id="lbImg" src="" alt="">
+  <button class="lb-close" id="lbClose" aria-label="关闭">&times;</button>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<!-- 返回顶部 -->
+<button class="to-top" id="toTop" aria-label="返回顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+  /* ===== toast ===== */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5l5 5L20 6.5"/></svg><span></span>';
+    toastEl.querySelector('span').textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ===== 缩略图：切换主图 + 滚动 ===== */
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb-item'));
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.main-slide'));
+  var list = document.getElementById('thumbList');
+  var viewport = list.parentElement;
+  var upBtn = document.getElementById('thumbUp');
+  var downBtn = document.getElementById('thumbDown');
+  var cur = 0, scroll = 0;
+
+  function unitVal(){
+    var u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--unit'));
+    return isNaN(u) ? 44 : u;
+  }
+  function maxScroll(){
+    /* 列表高 8*thumb+7*gap − 视口高 7.5*unit = 0.5*(thumb−gap) */
+    var cs = getComputedStyle(document.documentElement);
+    var t = parseFloat(cs.getPropertyValue('--thumb'));
+    var g = parseFloat(cs.getPropertyValue('--gap'));
+    if (isNaN(t)) t = 40; if (isNaN(g)) g = 4;
+    return (t - g) * 0.5;
+  }
+  function applyScroll(){
+    list.style.transform = 'translateY(-' + scroll + 'px)';
+    upBtn.classList.toggle('disabled', scroll <= 0.5);
+    downBtn.classList.toggle('disabled', scroll >= maxScroll() - 0.5);
+  }
+  function ensureVisible(i){
+    var u = unitVal(), top = i * u, vh = u * 7.5, target = scroll;
+    if (top < scroll) target = top;
+    else if (top + u > scroll + vh) target = Math.min(top + u - vh, maxScroll());
+    target = Math.max(0, Math.min(maxScroll(), target));
+    if (Math.abs(target - scroll) > 0.5){ scroll = target; applyScroll(); }
+  }
+  function setMain(i){
+    slides.forEach(function(s, idx){ s.classList.toggle('show', idx === i - 1); });
+  }
+  thumbs.forEach(function(t, idx){
+    t.addEventListener('click', function(){
+      cur = idx;
+      thumbs.forEach(function(x){ x.classList.toggle('active', x === t); });
+      setMain(idx + 1);
+      ensureVisible(idx);
+    });
+  });
+  upBtn.addEventListener('click', function(){
+    scroll = Math.max(0, scroll - unitVal() * 0.5);
+    applyScroll();
+  });
+  downBtn.addEventListener('click', function(){
+    scroll = Math.min(maxScroll(), scroll + unitVal() * 0.5);
+    applyScroll();
+  });
+  applyScroll();
+
+  /* ===== 收藏 ===== */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('on', faved);
+    favBtn.style.transform = faved ? 'scale(1.18)' : 'scale(1)';
+    setTimeout(function(){ favBtn.style.transform = ''; }, 200);
+    toast(faved ? '已加入收藏夹' : '已取消收藏');
+  });
+
+  /* ===== 数量 ===== */
+  var qtyNum = document.getElementById('qtyNum');
+  var qty = 1;
+  document.getElementById('qtyMinus').addEventListener('click', function(){
+    if (qty > 1){ qty--; qtyNum.textContent = qty; }
+    else toast('数量至少为 1');
+  });
+  document.getElementById('qtyPlus').addEventListener('click', function(){
+    if (qty < 99){ qty++; qtyNum.textContent = qty; }
+    else toast('数量最多为 99');
+  });
+
+  /* ===== 加购 / 支付 ===== */
+  var addCart = document.getElementById('addCart');
+  addCart.addEventListener('click', function(){
+    addCart.style.transform = 'scale(.96)';
+    setTimeout(function(){ addCart.style.transform = ''; }, 180);
+    toast('已加入购物车 · ' + qty + ' 件');
+  });
+  document.getElementById('paypalBtn').addEventListener('click', function(){
+    toast('正在跳转 PayPal 安全支付…');
+  });
+  document.getElementById('morePay').addEventListener('click', function(){
+    toast('更多支付方式：Visa / Mastercard / Apple Pay');
+  });
+  document.getElementById('saleBanner').addEventListener('click', function(){
+    toast('限时 25% OFF 已生效，原价 $399.00');
+  });
+  document.getElementById('swatch').addEventListener('click', function(){
+    toast('颜色：Jade Green 翡翠绿');
+  });
+  document.querySelectorAll('.pay-icons img').forEach(function(p){
+    p.addEventListener('click', function(){
+      toast(p.title ? p.title + ' 支付方式（演示）' : '支付方式（演示）');
+    });
+  });
+
+  /* ===== 星级 hover / 点击 ===== */
+  function bindStars(sel, initial){
+    var box = document.querySelector(sel);
+    if (!box) return;
+    var imgs = Array.prototype.slice.call(box.querySelectorAll('img'));
+    var current = initial;
+    function paint(n){
+      imgs.forEach(function(im, i){ im.src = i < n ? 'assets/评分1.png' : 'assets/评分0.png'; });
+    }
+    function idxFrom(e){
+      var r = box.getBoundingClientRect();
+      var idx = Math.floor((e.clientX - r.left) / (r.width / 5));
+      return Math.max(0, Math.min(4, idx));
+    }
+    paint(current);
+    box.addEventListener('mousemove', function(e){ paint(idxFrom(e) + 1); });
+    box.addEventListener('click', function(e){
+      current = idxFrom(e) + 1;
+      paint(current);
+      toast('感谢评价！您给了 ' + current + ' / 5 星');
+    });
+    box.addEventListener('mouseleave', function(){ paint(current); });
+  }
+  bindStars('#heroStars', 4);
+  bindStars('#revStars', 4);
+
+  /* ===== 主图点击 → 灯箱 ===== */
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  document.querySelector('.main-stage').addEventListener('click', function(e){
+    if (e.target.closest('.fav')) return;
+    var curSlide = document.querySelector('.main-slide.show');
+    lbImg.src = curSlide ? curSlide.src : '';
+    lightbox.classList.add('open');
+  });
+  function closeLb(){ lightbox.classList.remove('open'); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLb(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+
+  /* ===== 手风琴 ===== */
+  var accItems = Array.prototype.slice.call(document.querySelectorAll('.acc-item'));
+  accItems.forEach(function(item){
+    var head = item.querySelector('.acc-head');
+    var body = item.querySelector('.acc-body');
+    if (item.classList.contains('open')) body.style.maxHeight = body.scrollHeight + 'px';
+    head.addEventListener('click', function(){
+      var wasOpen = item.classList.contains('open');
+      accItems.forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.acc-body').style.maxHeight = null;
+      });
+      if (!wasOpen){
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ===== 星级分布条滚动填充 ===== */
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.querySelectorAll('.fill').forEach(function(f){ f.style.width = f.dataset.w + '%'; });
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    var bars = document.querySelector('.rev-bars');
+    if (bars) io.observe(bars);
+  } else {
+    document.querySelectorAll('.fill').forEach(function(f){ f.style.width = f.dataset.w + '%'; });
+  }
+
+  /* ===== 买家秀 ===== */
+  document.querySelectorAll('.photos-grid figure').forEach(function(f){
+    f.addEventListener('click', function(){
+      toast('买家秀大图（演示）— ' + (f.querySelector('figcaption') || {}).textContent || '买家实拍');
+    });
+  });
+
+  /* ===== Write a review ===== */
+  document.getElementById('writeReview').addEventListener('click', function(){
+    toast('评论功能演示：您可以在结账后留下真实评价');
+  });
+
+  /* ===== 更多产品卡 ===== */
+  document.querySelectorAll('.rel-card').forEach(function(c){
+    c.addEventListener('click', function(){
+      toast('「' + c.dataset.name + '」详情页演示');
+    });
+  });
+
+  /* ===== 细节横幅点击 ===== */
+  document.getElementById('detailBanner').addEventListener('click', function(){
+    toast('匠心工艺细节（演示）');
+  });
+
+  /* ===== 返回顶部 ===== */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>

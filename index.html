@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>见山居 · 东方饰品专题首页</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F0EDE8' stroke='%23B08D57' stroke-width='3'/%3E%3Cpath d='M32 14 L38 30 L54 32 L38 34 L32 50 L26 34 L10 32 L26 30 Z' fill='%23B08D57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ===== 基础 ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  background:#fff;color:#fff;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{width:100%;max-width:2500px;margin:0 auto}
+
+/* ===== Banner 轮播 ===== */
+.hero{position:relative;width:100%;aspect-ratio:2500/1319;overflow:hidden;background:#E8E3DC}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.hero-slide.active{opacity:1}
+.hero-btn{
+  position:absolute;left:12%;bottom:12%;width:clamp(120px,10.5vw,270px);height:auto;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-btn img{width:100%;height:auto}
+.hero-btn span{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(11px,1.05vw,20px);font-weight:600;letter-spacing:.18em;color:#2A2723;
+}
+.hero-btn:active{transform:scale(.97)}
+.hero-dots{
+  position:absolute;left:88%;bottom:5.5%;transform:translateX(-50%);
+  display:flex;gap:14px;align-items:center;
+}
+.hero-dots img{width:clamp(14px,1.6vw,39px);height:auto;cursor:pointer;opacity:.85;transition:transform .2s}
+.hero-dots img:hover{transform:scale(1.12)}
+
+/* ===== 系列分类区 ===== */
+.collection{background:#fff}
+.strip-img{width:100%;height:auto}
+.sec-head{padding:120px 24px 12px;text-align:center}
+.sec-head h2{
+  font-size:clamp(26px,3.4vw,52px);font-weight:600;letter-spacing:.04em;color:#2A2723;
+}
+.cat-tabs{
+  display:flex;justify-content:center;gap:clamp(22px,4vw,64px);
+  margin-top:20px;padding-bottom:66px;flex-wrap:wrap;
+}
+.cat-tab{
+  font-size:clamp(13px,1.35vw,19px);letter-spacing:.1em;color:#cdcdcd;
+  border-bottom:2px solid transparent;padding:10px 2px 8px;transition:color .25s,border-color .25s;
+}
+.cat-tab.active{color:#2A2723;border-color:#000}
+.series-grid{
+  display:grid;grid-template-columns:1fr;gap:18px;
+  padding:0 18px 56px;max-width:1500px;margin:0 auto;
+}
+.series-item{text-align:center}
+.series-item img{width:100%;height:auto}
+.series-item h3{
+  margin-top:-60px;
+	font-size:clamp(12px,1.6vw,14px);
+	font-weight:600;color:#fff;
+  letter-spacing:.03em;
+}
+.series-item:active{opacity:.8}
+
+/* ===== 视频区 ===== */
+.video-sec{padding:0}
+.video-box{
+  position:relative;width:100%;aspect-ratio:2500/1155;overflow:hidden;background:#EFEAE3;
+}
+.video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-el{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;
+}
+.video-el.show{display:block}
+.play-btn{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:clamp(56px,7vw,176px);height:auto;transition:transform .25s,opacity .25s;
+}
+.play-btn img{width:100%;height:auto;padding-bottom: 120px;}
+.play-btn:hover{transform:translate(-50%,-50%) scale(1.08)}
+.play-btn.hide{opacity:0;pointer-events:none}
+
+/* ===== 朱砂手链横幅 ===== */
+.ruyi-banner{width:100%;height:auto;display:block}
+
+/* ===== 新品区 ===== */
+.newarrivals{
+  background-image:url('assets/产品背景.jpg');
+  background-size:cover;background-position:center top;
+  padding:130px 18px 120px;
+}
+.pro-tabs{display:flex;justify-content:center;gap:clamp(24px,4.5vw,70px);margin-bottom:80px;flex-wrap:wrap}
+.pro-tab{
+  font-size:clamp(13px,1.4vw,30px);letter-spacing:.08em;color:#9A948B;
+  border-bottom:2px solid transparent;padding:4px 2px 8px;transition:color .25s,border-color .25s;
+}
+.pro-tab.active{color:#000;border-color:#000;font-weight:600}
+.pro-grid{
+  display:grid;grid-template-columns:1fr;gap:34px 22px;
+  max-width:1460px;margin:0 auto;
+}
+.p-card{text-align:center;min-width:0}
+.p-img{position:relative;max-width:340px;margin:30px auto}
+.p-img img{width:100%;height:auto}
+.new-badge{
+  position:absolute;top:0px;left:0px;background:#A63A2B;color:#FFF;
+  font-size:11px;font-weight:700;letter-spacing:.12em;padding:5px 12px;border-radius:12px;
+}
+.p-card h3{margin-top:18px;font-size:clamp(17px,1.7vw,24px);font-weight:600;color:#2A2723}
+.p-card .p-desc{
+  margin:8px auto 0;max-width:320px;font-size:clamp(13px,1.15vw,16px);line-height:1.5;
+  color:#000;font-style:italic;
+}
+.p-card .p-price{margin-top:10px;font-size:clamp(13px,1.2vw,17px);letter-spacing:.05em;color:#000;font-weight:600}
+.view-all{
+  display:flex;justify-content:center;margin-top:100px;
+}
+.view-all img{width:clamp(140px,12vw,270px);height:auto;transition:transform .2s}
+.view-all img:hover{transform:scale(1.04)}
+.view-all:active img{transform:scale(.97)}
+
+/* ===== 模特区 ===== */
+.model-sec{
+  background-image:url('assets/模特背景.jpg');
+  background-size:cover;background-position:center;
+  position:relative;
+}
+.model-inner{display:flex;flex-direction:column}
+.model-left{position:relative;overflow:hidden}
+.model-left img{width:100%;height:100%;object-fit:cover}
+.model-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.model-slide.active{opacity:1}
+.model-right{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:48px 24px 60px;min-width:0;
+}
+.cuff-wrap{position:relative;width:min(72vw,420px)}
+.cuff-wrap .cuff-prod{position:absolute;inset:0;margin:auto;width:90%;height:auto}
+.cuff-wrap .cuff-frame{position:relative;width:100%;height:auto}
+.model-right h3{margin-top:26px;font-size:clamp(20px,2.2vw,30px);font-weight:600;color:#2A2723}
+.model-right .m-desc{
+  margin:12px auto 0;max-width:420px;font-size:clamp(13px,1.2vw,17px);line-height:1.55;
+  color:#6F6A63;font-style:italic;
+}
+.model-right .m-price{margin-top:12px;font-size:clamp(14px,1.3vw,18px);letter-spacing:.05em;color:#9A6B2F;font-weight:600}
+.flower{width:26px;height:26px;margin-top:16px;color:#B08D57}
+.cultural-title{
+  text-align:center;padding:34px 0 26px;font-size:clamp(22px,2.4vw,32px);
+  font-weight:600;letter-spacing:.06em;color:#2A2723;
+}
+.model-dots{display:flex;justify-content:center;gap:12px;padding-bottom:40px;padding-top: 90px;}
+.model-dots img{width:clamp(13px,1vw,22px);height:auto;opacity:.9;cursor:pointer}
+
+/* ===== 资讯区 ===== */
+.reads{
+  background-image:url('assets/最底部背景.jpg');
+  background-size:cover;background-position:center top;
+  padding:34px 18px 200px;
+}
+.reads-head{display:flex;justify-content:flex-end;max-width:1460px;margin:0 auto;padding:8px 0 30px}
+.reads-head a{
+  font-size:clamp(13px,1.25vw,18px);letter-spacing:.15em;color:#3A342C;
+  border-bottom:0px solid #000;padding-bottom:90px;transition:color .2s; margin: 0 auto;
+}
+.reads-head a:hover{color:#9A6B2F}
+.reads-grid{
+  display:grid;grid-template-columns:1fr;gap:40px;
+  max-width:1460px;margin:0 auto;
+}
+.reads-item{text-align:center;min-width:0}
+.reads-item .r-img{max-width:340px;margin:0 auto}
+.reads-item img{width:100%;height:auto}
+.reads-item h3{margin-top:20px;font-size:clamp(18px,1.8vw,25px);font-weight:600;color:#2A2723}
+.reads-item p{
+  margin:8px auto 0;max-width:330px;font-size:clamp(13px,1.15vw,16px);line-height:1.5;
+  color:#5C564E;font-style:italic;
+}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;left:50%;bottom:38px;transform:translateX(-50%) translateY(20px);
+  background:#2A2723;color:#F0EDE8;padding:12px 26px;border-radius:4px;
+  font-size:15px;letter-spacing:.05em;opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:999;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== 产品链接 hover 交互（参考产品页卡片效果） ===== */
+.p-card,.reads-item{position:relative;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.p-card:hover,.reads-item:hover{transform:translateY(-6px)}
+.p-img,.r-img{overflow:hidden;border-radius:14px}
+.p-card .p-img img,.reads-item img{transition:transform .5s}
+.p-card:hover .p-img img,.reads-item:hover img{transform:scale(1.06)}
+.quick{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%) translateY(20px);
+  background:rgba(44,58,50,.88);color:#fff;font-size:12px;padding:7px 18px;border-radius:20px;
+  opacity:0;transition:opacity .3s,transform .3s;letter-spacing:1px;white-space:nowrap;
+  pointer-events:none;z-index:3;
+}
+.p-card:hover .quick{opacity:1;transform:translateX(-50%) translateY(0)}
+.hero-btn{transition:transform .2s}
+.hero-btn:hover{transform:scale(1.04)}
+.model-right .cuff-wrap{transition:transform .3s}
+.model-right .cuff-wrap:hover{transform:scale(1.04)}
+
+/* ===== 桌面端扩展 ===== */
+@media (min-width:768px){
+  .series-grid{grid-template-columns:repeat(4,1fr);gap:0px;padding:0 0px 240px}
+  .pro-grid{grid-template-columns:repeat(4,1fr);gap:40px 26px}
+  .model-inner{flex-direction:row;min-height:1250px}
+  .model-left{width:50%}
+  .model-right{padding:70px 40px 90px}
+  .reads-grid{grid-template-columns:repeat(3,1fr);gap:50px}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .series-grid{grid-template-columns:repeat(2,1fr)}
+  .pro-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div style="background:#2b2723;color:#f0ede8;font:12px/1.4 sans-serif;text-align:center;padding:6px 12px;letter-spacing:.04em">Demo 演示网站，非真实店铺</div>
+<div class="wrap">
+
+  <!-- ===== 视图：Banner 轮播 ===== -->
+  <section class="hero" id="hero">
+    <img class="hero-slide active" src="assets/banner1.jpg" alt="Crystal Cinnabar Bagua Bracelet">
+    <img class="hero-slide" src="assets/banner2.jpg" alt="Crystal Series Products">
+    <button class="hero-btn" id="heroBtn" aria-label="LEARN MORE">
+      <img src="assets/banner按钮.png" alt="">
+      <span></span>
+    </button>
+    <div class="hero-dots" id="heroDots">
+      <img src="assets/banner切换1.png" alt="slide 1" data-i="0">
+      <img src="assets/banner切换0.png" alt="slide 2" data-i="1">
+    </div>
+  </section>
+
+  <!-- ===== 视图：系列分类 ===== -->
+  <section class="collection" id="collection">
+    <img class="strip-img" src="assets/小banner.jpg" alt="Disseminate Ancient Chinese Traditional Crafts">
+    <div class="sec-head">
+      <h2>Oriental Adornment Collection</h2>
+    </div>
+    <div class="cat-tabs">
+      <button class="cat-tab active" data-k="heritage">SINO Heritage Adornment</button>
+      <button class="cat-tab" data-k="modern">SINO Modern Adornment</button>
+    </div>
+    <div class="series-grid">
+      <div class="series-item" data-name="Jade Multi-Bead Bracelets">
+        <img src="assets/系列类1.png" alt="Jade Multi-Bead Bracelets">
+        <h3>Jade Multi-Bead Bracelets</h3>
+      </div>
+      <div class="series-item" data-name="Vintage Silver Jade Bangles">
+        <img src="assets/系列类2.png" alt="Vintage Silver Jade Bangles">
+        <h3>Vintage Silver Jade Bangles</h3>
+      </div>
+      <div class="series-item" data-name="Knot Ruyi Bracelets">
+        <img src="assets/系列类3.png" alt="Knot Ruyi Bracelets">
+        <h3>Knot Ruyi Bracelets</h3>
+      </div>
+      <div class="series-item" data-name="Sandalwood Tassel Bracelets">
+        <img src="assets/系列类4.png" alt="Sandalwood Tassel Bracelets">
+        <h3>Sandalwood Tassel Bracelets</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：视频区 ===== -->
+  <section class="video-sec" id="videoSec">
+    <div class="video-box" id="videoBox">
+      <img class="video-poster" id="videoPoster" src="assets/video-poster.jpg" alt="Product video">
+      <button class="play-btn" id="playBtn" aria-label="Play video">
+        <img src="assets/播放按钮.png" alt="Play">
+      </button>
+      <video class="video-el" id="videoEl" src="assets/video.mp4" controls playsinline preload="none"></video>
+    </div>
+  </section>
+
+
+  <!-- ===== 视图：新品区 ===== -->
+  <section class="newarrivals" id="newArrivals">
+    <div class="pro-tabs">
+      <button class="pro-tab active" data-k="new">New Arrivals</button>
+      <button class="pro-tab" data-k="best">Bestsellers</button>
+      <button class="pro-tab" data-k="viewed">Most Viewed</button>
+    </div>
+    <div class="pro-grid" id="proGrid">
+      <div class="p-card" data-name="Ruyi Jade Tassel Charm">
+        <div class="p-img"><img src="assets/产品1.png" alt="Ruyi Jade Tassel Charm"><span class="new-badge">NEW</span><span class="quick">View Product</span></div>
+        <h3>Ruyi Jade Tassel Charm</h3>
+        <p class="p-desc">Handmade ruyi jade pendant with dark green tassel, ideal bag &amp; clothing ornament.</p>
+        <p class="p-price">FROM $299.00 USD</p>
+      </div>
+      <div class="p-card" data-name="Floral Pearl Hairpin">
+        <div class="p-img"><img src="assets/产品2.png" alt="Floral Pearl Hairpin"><span class="new-badge">NEW</span><span class="quick">View Product</span></div>
+        <h3>Floral Pearl Hairpin</h3>
+        <p class="p-desc">Vintage brass hair stick with pearls and cream tassel, elegant new Chinese hair accessory.</p>
+        <p class="p-price">FROM $299.00 USD</p>
+      </div>
+      <div class="p-card" data-name="Jade Peace Disc Wrist Bracelet">
+        <div class="p-img"><img src="assets/产品3.png" alt="Jade Peace Disc Wrist Bracelet"><span class="new-badge">NEW</span><span class="quick">View Product</span></div>
+        <h3>Jade Peace Disc Wrist Bracelet</h3>
+        <p class="p-desc">Minimal jade bead bracelet with peace disc and muted green tassel.</p>
+        <p class="p-price">FROM $299.00 USD</p>
+      </div>
+      <div class="p-card" data-name="Lotus Hair Ornament">
+        <div class="p-img"><img src="assets/产品4.png" alt="Lotus Hair Ornament"><span class="new-badge">NEW</span><span class="quick">View Product</span></div>
+        <h3>Lotus Hair Ornament</h3>
+        <p class="p-desc">Lotus hair decor with white beads &amp; light cyan tassel, perfect for Hanfu styling.</p>
+        <p class="p-price">FROM $299.00 USD</p>
+      </div>
+    </div>
+    <div class="view-all" id="viewAll">
+      <img src="assets/按钮框.png" alt="VIEW ALL">
+    </div>
+  </section>
+
+  <!-- ===== 视图：模特区 ===== -->
+  <section class="model-sec" id="modelSec">
+    <div class="model-inner">
+      <div class="model-left" id="modelLeft">
+        <img class="model-slide active" src="assets/模特banner1.jpg" alt="Ornate Gilded Gem Cuff">
+        <img class="model-slide" src="assets/模特2.jpg" alt="Crystal Cinnabar Bagua Bracelet">
+        <img class="model-slide" src="assets/模特3.jpg" alt="Ruyi Jade Tassel Charm">
+        <img class="model-slide" src="assets/模特4.jpg" alt="Floral Pearl Hairpin">
+        <img class="model-slide" src="assets/模特5.jpg" alt="Lotus Hair Ornament">
+      </div>
+      <div class="model-right" id="modelRight">
+        <div class="cuff-wrap">
+          <img class="cuff-prod" id="cuffProd" src="assets/模特对应产品.png" alt="Ornate Gilded Gem Cuff">
+          <img class="cuff-frame" src="assets/对应产品框.png" alt="">
+        </div>
+        <h3 id="mTitle">Ornate Gilded Gem Cuff</h3>
+        <p class="m-desc" id="mDesc">Handcrafted filigree gold cuff in vintage imperial style, inlaid with emerald, ruby and dangling pearls.</p>
+        <p class="m-price" id="mPrice">FROM $999.00 USD</p>
+        <svg class="flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/>
+          <ellipse cx="12" cy="5.5" rx="2.2" ry="3.4"/>
+          <ellipse cx="18.2" cy="9" rx="2.2" ry="3.4" transform="rotate(60 18.2 9)"/>
+          <ellipse cx="18.2" cy="15" rx="2.2" ry="3.4" transform="rotate(-60 18.2 15)"/>
+          <ellipse cx="5.8" cy="15" rx="2.2" ry="3.4" transform="rotate(60 5.8 15)"/>
+          <ellipse cx="5.8" cy="9" rx="2.2" ry="3.4" transform="rotate(-60 5.8 9)"/>
+        </svg>
+            <div class="model-dots" id="modelDots">
+            <img src="assets/模特切换1.png" alt="" data-i="0">
+            <img src="assets/模特切换0.png" alt="" data-i="1">
+            <img src="assets/模特切换0.png" alt="" data-i="2">
+            <img src="assets/模特切换0.png" alt="" data-i="3">
+            <img src="assets/模特切换0.png" alt="" data-i="4">
+            </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <!-- ===== 视图：资讯区 ===== -->
+  <section class="reads" id="reads">
+	  <div class="sec-head">
+      <h2>Oriental Adornment Collection</h2>
+    </div>
+    <div class="reads-head"><a href="#" id="readsAll">VIEW ALL</a></div>
+    <div class="reads-grid">
+      <div class="reads-item">
+        <div class="r-img"><img src="assets/资讯图1.png" alt="Yingluo"></div>
+        <h3>Yingluo</h3>
+        <p>Yingluo is an ornate neck adornment, blending filigree metalwork and jade pendants.</p>
+      </div>
+      <div class="reads-item">
+        <div class="r-img"><img src="assets/资讯图2.png" alt="Buyao"></div>
+        <h3>Buyao</h3>
+        <p>Buyao features dangling pearls and gems, shimmering gently with every step taken.</p>
+      </div>
+      <div class="reads-item">
+        <div class="r-img"><img src="assets/资讯图3.png" alt="Filigree"></div>
+        <h3>Filigree</h3>
+        <p>Filigree pendant carved with plum blossoms, stands for perseverance and blessings.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ===== 工具：Toast ===== */
+var toastEl=document.getElementById('toast'),toastTimer=null;
+function showToast(msg){
+  toastEl.textContent=msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl.classList.remove('show');},1800);
+}
+
+/* ===== Banner 轮播 ===== */
+var slides=document.querySelectorAll('.hero-slide');
+var dots=document.querySelectorAll('#heroDots img');
+var cur=0,heroTimer=null;
+var dotOn='assets/banner切换1.png',dotOff='assets/banner切换0.png';
+function goSlide(i){
+  slides[cur].classList.remove('active');
+  dots[cur].src=dotOff;
+  cur=(i+slides.length)%slides.length;
+  slides[cur].classList.add('active');
+  dots[cur].src=dotOn;
+}
+function heroAuto(){clearInterval(heroTimer);heroTimer=setInterval(function(){goSlide(cur+1);},5000);}
+dots.forEach(function(d){
+  d.addEventListener('click',function(){
+    goSlide(parseInt(d.getAttribute('data-i'),10));heroAuto();
+  });
+});
+heroAuto();
+document.getElementById('heroBtn').addEventListener('click',function(){
+  window.location.href='products.html';
+});
+
+/* ===== 系列分类 tabs ===== */
+var catTabs=document.querySelectorAll('.cat-tab');
+catTabs.forEach(function(t){
+  t.addEventListener('click',function(){
+    catTabs.forEach(function(x){x.classList.remove('active');});
+    t.classList.add('active');
+    showToast(t.textContent+' · 分类演示');
+  });
+});
+document.querySelectorAll('.series-item').forEach(function(it){
+  it.addEventListener('click',function(){
+    window.location.href='products.html';
+  });
+});
+
+/* ===== 新品 tabs ===== */
+var proTabs=document.querySelectorAll('.pro-tab');
+proTabs.forEach(function(t){
+  t.addEventListener('click',function(){
+    proTabs.forEach(function(x){x.classList.remove('active');});
+    t.classList.add('active');
+    showToast(t.textContent+' · 演示');
+  });
+});
+document.querySelectorAll('.p-card').forEach(function(c){
+  c.addEventListener('click',function(){
+    window.location.href='products.html';
+  });
+});
+document.getElementById('viewAll').addEventListener('click',function(){
+  window.location.href='products.html';
+});
+
+/* ===== 视频播放 ===== */
+var videoBox=document.getElementById('videoBox');
+var videoPoster=document.getElementById('videoPoster');
+var playBtn=document.getElementById('playBtn');
+var videoEl=document.getElementById('videoEl');
+playBtn.addEventListener('click',function(){
+  videoEl.classList.add('show');
+  videoPoster.style.display='none';
+  playBtn.classList.add('hide');
+  videoEl.play().catch(function(){showToast('视频无法自动播放，请点击播放');});
+});
+videoEl.addEventListener('ended',function(){
+  videoEl.classList.remove('show');
+  videoPoster.style.display='';
+  playBtn.classList.remove('hide');
+  videoEl.pause();
+});
+
+/* ===== 模特区轮播 ===== */
+var mItems = [
+  {img:'assets/模特banner1.jpg', prod:'assets/模特对应产品.png', title:'Ornate Gilded Gem Cuff', desc:'Handcrafted filigree gold cuff in vintage imperial style, inlaid with emerald, ruby and dangling pearls.', price:'FROM $999.00 USD'},
+  {img:'assets/模特2.jpg', prod:'assets/模特产品2.png', title:'Crystal Cinnabar Bagua Bracelet', desc:'Hand-knotted bagua bracelet in natural cinnabar and rock crystal, a talisman of balance and protection.', price:'FROM $399.00 USD'},
+  {img:'assets/模特3.jpg', prod:'assets/模特产品3.png', title:'Ruyi Jade Tassel Charm', desc:'Handmade ruyi jade pendant with dark green tassel, ideal bag & clothing ornament.', price:'FROM $299.00 USD'},
+  {img:'assets/模特4.jpg', prod:'assets/模特产品4.png', title:'Floral Pearl Hairpin', desc:'Vintage brass hair stick with pearls and cream tassel, elegant new Chinese hair accessory.', price:'FROM $299.00 USD'},
+  {img:'assets/模特5.jpg', prod:'assets/模特产品5.png', title:'Lotus Hair Ornament', desc:'Lotus hair decor with white beads & light cyan tassel, perfect for Hanfu styling.', price:'FROM $299.00 USD'}
+];
+var mCur = 0, mTimer = null;
+var mSlides = document.querySelectorAll('.model-slide');
+var mDots = document.querySelectorAll('#modelDots img');
+var dotOn = 'assets/模特切换1.png', dotOff = 'assets/模特切换0.png';
+function goModel(i){
+  mSlides[mCur].classList.remove('active');
+  mDots[mCur].src = dotOff;
+  mCur = (i + mItems.length) % mItems.length;
+  mSlides[mCur].classList.add('active');
+  mDots[mCur].src = dotOn;
+  var it = mItems[mCur];
+  var prod = document.getElementById('cuffProd');
+  prod.src = it.prod;
+  prod.alt = it.title;
+  document.getElementById('mTitle').textContent = it.title;
+  document.getElementById('mDesc').textContent = it.desc;
+  document.getElementById('mPrice').textContent = it.price;
+}
+function modelAuto(){
+  clearInterval(mTimer);
+  mTimer = setInterval(function(){ goModel(mCur + 1); }, 5000);
+}
+mDots.forEach(function(d){
+  d.addEventListener('click', function(e){
+    e.stopPropagation();
+    goModel(parseInt(d.getAttribute('data-i'), 10));
+    modelAuto();
+  });
+});
+modelAuto();
+document.querySelector('.model-right').addEventListener('click',function(e){
+  if (e.target.closest('#modelDots')) return;
+  window.location.href='products.html';
+});
+
+/* ===== 资讯区 ===== */
+document.getElementById('readsAll').addEventListener('click',function(e){
+  e.preventDefault();
+  window.location.href='products.html';
+});
+document.querySelectorAll('.reads-item').forEach(function(it){
+  it.addEventListener('click',function(){
+    window.location.href='products.html';
+  });
+});
+</script>
+</body>
+</html>
